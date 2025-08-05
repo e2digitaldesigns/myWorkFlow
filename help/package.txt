@@ -1,0 +1,5 @@
+npm run compile
+
+npm run package
+
+npx @vscode/vsce package

@@ -13,6 +13,7 @@ export function activate(context: vscode.ExtensionContext) {
 	cmd.registerHelloWorldCommand(context);
 	cmd.registerCreateStyleFileCommand(context);
 	cmd.registerCreateHookCommand(context);
+	cmd.registerCreateFCCommand(context);
 
 	// Tree data provider for Chiller Commands
 	class Commands {
@@ -33,8 +34,9 @@ export function activate(context: vscode.ExtensionContext) {
 		getChildren(): Commands[] {
 			return [
 				new Commands("Hello World", "work-flow.helloWorld"),
-				new Commands("Create Style File", "work-flow.createStyleFile"),
-				new Commands("Create React Hook", "work-flow.createHook")
+				new Commands("Create Style File (Ctrl+Alt+S)", "work-flow.createStyleFile"),
+				new Commands("Create React Hook (Ctrl+Alt+H)", "work-flow.createHook"),
+				new Commands("Create React FC (Ctrl+Alt+F)", "work-flow.createFC")
 			];
 		}
 	}
