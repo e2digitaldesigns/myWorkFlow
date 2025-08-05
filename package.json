@@ -1,99 +1,100 @@
 {
-  "name": "the-chiller",
-  "displayName": "The Chiller",
-  "description": "testing exts",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.101.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [],
-  "main": "./dist/extension.js",
-  "contributes": {
-    "commands": [
-      {
-        "command": "the-chiller.helloWorld",
-        "title": "Hello World"
-      },
-      {
-        "command": "the-chiller.createStyleFile",
-        "title": "Create Style File from Current File"
-      },
-      {
-        "command": "the-chiller.createHook",
-        "title": "Create React Hook from Current File"
-      }
-    ],
-    "menus": {
-      "editor/context": [
-        {
-          "command": "the-chiller.createStyleFile",
-          "when": "resourceLangId == typescript || resourceLangId == javascript || resourceLangId ==typescriptreact || resourceLangId ==javascriptreact",
-          "group": "navigation@2"
-        },
-        {
-          "command": "the-chiller.createHook",
-          "when": "resourceLangId == typescript || resourceLangId == javascript || resourceLangId ==typescriptreact || resourceLangId ==javascriptreact",
-          "group": "navigation@3"
-        }
-      ]
-    },
-    "keybindings": [
-      {
-        "command": "the-chiller.createStyleFile",
-        "key": "ctrl+alt+s",
-        "when": "editorTextFocus"
-      }
-    ],
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "theChillerContainer",
-          "title": "The Chiller",
-          "icon": "media/icon.svg"
-        }
-      ]
-    },
-    "views": {
-      "theChillerContainer": [
-        {
-          "id": "theChillerTreeView",
-          "name": "Chiller Commands"
-        }
-      ]
-    },
-    "viewsWelcome": [
-      {
-        "view": "theChillerCommandsView",
-        "contents": "$(terminal) **Welcome to The Chiller!**  \n  \n- [Hello World](command:the-chiller.helloWorld)  \n- [Create Style File from Current File](command:the-chiller.createStyleFile)"
-      }
-    ]
-  },
-  "scripts": {
-    "vscode:prepublish": "npm run package",
-    "compile": "webpack",
-    "watch": "webpack --watch",
-    "package": "webpack --mode production --devtool hidden-source-map",
-    "compile-tests": "tsc -p . --outDir out",
-    "watch-tests": "tsc -p . -w --outDir out",
-    "pretest": "npm run compile-tests && npm run compile && npm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
-  },
-  "devDependencies": {
-    "@types/vscode": "^1.101.0",
-    "@types/mocha": "^10.0.10",
-    "@types/node": "20.x",
-    "@typescript-eslint/eslint-plugin": "^8.31.1",
-    "@typescript-eslint/parser": "^8.31.1",
-    "eslint": "^9.25.1",
-    "typescript": "^5.8.3",
-    "ts-loader": "^9.5.2",
-    "webpack": "^5.99.7",
-    "webpack-cli": "^6.0.1",
-    "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.5.2"
-  }
+	"name": "work-flow",
+	"displayName": "My Work Flow",
+	"description": "A VS Code extension to streamline my development workflow with custom commands and views.",
+	"version": "0.0.1",
+	"engines": {
+		"vscode": "^1.101.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "work-flow.helloWorld",
+				"title": "Hello World"
+			},
+			{
+				"command": "work-flow.createStyleFile",
+				"title": "Create Style File from Current File"
+			},
+			{
+				"command": "work-flow.createHook",
+				"title": "Create React Hook from Current File"
+			}
+		],
+		"menus": {
+			"editor/context": [
+				{
+					"command": "work-flow.createStyleFile",
+					"when": "resourceLangId == typescript || resourceLangId == javascript || resourceLangId ==typescriptreact || resourceLangId ==javascriptreact",
+					"group": "navigation@2"
+				},
+				{
+					"command": "work-flow.createHook",
+					"when": "resourceLangId == typescript || resourceLangId == javascript || resourceLangId ==typescriptreact || resourceLangId ==javascriptreact",
+					"group": "navigation@3"
+				}
+			]
+		},
+		"keybindings": [
+			{
+				"command": "work-flow.createStyleFile",
+				"key": "ctrl+alt+s",
+				"when": "editorTextFocus"
+			}
+		],
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "workFlowContainer",
+					"title": "My Work Flow",
+					"icon": "media/icon.svg"
+				}
+			]
+		},
+		"views": {
+			"workFlowContainer": [
+				{
+					"icon": "media/icon.svg",
+					"id": "workFlowTreeView",
+					"name": "Work Flow Commands"
+				}
+			]
+		},
+		"viewsWelcome": [
+			{
+				"view": "workFlowCommandsView",
+				"contents": "$(terminal) **Welcome to My Work Flow Extension!**  \n  \n- [Hello World](command:work-flow.helloWorld)  \n- [Create Style File from Current File](command:work-flow.createStyleFile)"
+			}
+		]
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run package",
+		"compile": "webpack",
+		"watch": "webpack --watch",
+		"package": "webpack --mode production --devtool hidden-source-map",
+		"compile-tests": "tsc -p . --outDir out",
+		"watch-tests": "tsc -p . -w --outDir out",
+		"pretest": "npm run compile-tests && npm run compile && npm run lint",
+		"lint": "eslint src",
+		"test": "vscode-test"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.101.0",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "20.x",
+		"@typescript-eslint/eslint-plugin": "^8.31.1",
+		"@typescript-eslint/parser": "^8.31.1",
+		"eslint": "^9.25.1",
+		"typescript": "^5.8.3",
+		"ts-loader": "^9.5.2",
+		"webpack": "^5.99.7",
+		"webpack-cli": "^6.0.1",
+		"@vscode/test-cli": "^0.0.10",
+		"@vscode/test-electron": "^2.5.2"
+	}
 }
